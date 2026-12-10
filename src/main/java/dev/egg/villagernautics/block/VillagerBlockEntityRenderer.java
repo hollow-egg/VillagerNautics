@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
@@ -30,7 +29,7 @@ public class VillagerBlockEntityRenderer implements BlockEntityRenderer<Villager
         ps.pushPose();
         ps.translate(0.5, -0.5, 0.5);
 
-        Quaternionf facing = villagerBlockEntity.getBlockState().getValue(DirectionalBlock.FACING).getOpposite().getRotation();
+        Quaternionf facing = villagerBlockEntity.getBlockState().getValue(VillagerBlock.FACING).getOpposite().getRotation();
 
         Quaternionf rotation = switch (villagerBlockEntity.getBlockState().getValue(VillagerBlock.ROTATION).getOpposite()) {
             case DOWN, UP, NORTH -> new Quaternionf();

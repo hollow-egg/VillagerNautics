@@ -29,7 +29,7 @@ public class LoaderPlatform {
         }
     }
 
-    boolean isModLoaded(String modid) {
+    public boolean isModLoaded(String modid) {
         return LoadingModList.get().getModFileById(modid) != null;
     }
 }
