@@ -13,6 +13,15 @@ public class VillagerSail extends VillagerBlock implements BlockSubLevelLiftProv
 
     @Override
     public @NotNull Direction sable$getNormal(BlockState state) {
-        return state.getValue(FACING).getOpposite();
+        Direction facing = state.getValue(FACING);
+        Direction rotation = state.getValue(ROTATION);
+        return switch (facing) {
+            case NORTH -> facing;
+            case SOUTH -> facing;
+            case WEST -> facing;
+            case EAST -> facing;
+            case UP -> rotation.getOpposite();
+            case DOWN -> rotation;
+        };
     }
 }

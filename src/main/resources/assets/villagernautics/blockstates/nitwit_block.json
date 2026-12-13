@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "half=lower,facing=up,rotation=north": {"model": "villagernautics:block/nitwit_block"},
+    "half=lower,facing=up,rotation=east": {"model": "villagernautics:block/nitwit_block", "y": 90},
+    "half=lower,facing=up,rotation=south": {"model": "villagernautics:block/nitwit_block", "y": 180},
+    "half=lower,facing=up,rotation=west": {"model": "villagernautics:block/nitwit_block", "y": 270},
+
+    "half=lower,facing=down,rotation=north": {"model": "villagernautics:block/nitwit_block", "x": 180},
+    "half=lower,facing=down,rotation=west": {"model": "villagernautics:block/nitwit_block", "x": 180, "y": 90},
+    "half=lower,facing=down,rotation=south": {"model": "villagernautics:block/nitwit_block", "x": 180, "y": 180},
+    "half=lower,facing=down,rotation=east": {"model": "villagernautics:block/nitwit_block", "x": 180, "y": 270},
+
+    "half=lower,facing=north,rotation=north": {"model": "villagernautics:block/nitwit_block", "x": 90},
+    "half=lower,facing=north,rotation=east": {"model": "villagernautics:block/nitwit_block_side", "x": 90},
+    "half=lower,facing=north,rotation=south": {"model": "villagernautics:block/nitwit_block", "x": 270, "y": 180},
+    "half=lower,facing=north,rotation=west": {"model": "villagernautics:block/nitwit_block_side", "x": 270, "y": 180},
+
+    "half=lower,facing=east,rotation=north": {"model": "villagernautics:block/nitwit_block", "x": 90, "y": 90},
+    "half=lower,facing=east,rotation=east": {"model": "villagernautics:block/nitwit_block_side", "x": 90, "y": 90},
+    "half=lower,facing=east,rotation=south": {"model": "villagernautics:block/nitwit_block", "x": 270, "y": 270},
+    "half=lower,facing=east,rotation=west": {"model": "villagernautics:block/nitwit_block_side", "x": 270, "y": 270},
+
+    "half=lower,facing=south,rotation=north": {"model": "villagernautics:block/nitwit_block", "x": 90, "y": 180},
+    "half=lower,facing=south,rotation=east": {"model": "villagernautics:block/nitwit_block_side", "x": 90, "y": 180},
+    "half=lower,facing=south,rotation=south": {"model": "villagernautics:block/nitwit_block", "x": 270},
+    "half=lower,facing=south,rotation=west": {"model": "villagernautics:block/nitwit_block_side", "x": 270},
+
+    "half=lower,facing=west,rotation=north": {"model": "villagernautics:block/nitwit_block", "x": 90, "y": 270},
+    "half=lower,facing=west,rotation=east": {"model": "villagernautics:block/nitwit_block_side", "x": 90, "y": 270},
+    "half=lower,facing=west,rotation=south": {"model": "villagernautics:block/nitwit_block", "x": 270, "y": 90},
+    "half=lower,facing=west,rotation=west": {"model": "villagernautics:block/nitwit_block_side", "x": 270, "y": 90},
+
+    "half=upper": {"model": "villagernautics:block/empty"}
+  }
+}

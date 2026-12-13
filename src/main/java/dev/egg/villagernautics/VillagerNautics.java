@@ -1,10 +1,7 @@
 package dev.egg.villagernautics;
 
 import com.mojang.logging.LogUtils;
-import dev.egg.villagernautics.block.VillagerBlock;
-import dev.egg.villagernautics.block.VillagerBlockEntity;
-import dev.egg.villagernautics.block.VillagerBlockEntityRenderer;
-import dev.egg.villagernautics.block.VillagerSail;
+import dev.egg.villagernautics.block.*;
 import dev.egg.villagernautics.compat.SimulatedCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -64,21 +61,28 @@ public class VillagerNautics {
         }
     }
 
+    public static final DeferredBlock<NitwitBlock> NITWIT_BLOCK =
+            BLOCKS.register("nitwit_block",
+                () -> new NitwitBlock(BlockBehaviour.Properties.of()
+                        .noOcclusion()
+                        .mapColor(MapColor.COLOR_BROWN)
+                ));
+
     public static final DeferredBlock<VillagerBlock> VILLAGER_BLOCK =
             BLOCKS.register("villager_block",
-            () -> new VillagerBlock(BlockBehaviour.Properties.of()
-                    .noOcclusion()
-                    .mapColor(MapColor.COLOR_BROWN)
-            ));
+                () -> new VillagerSail(BlockBehaviour.Properties.ofFullCopy(NITWIT_BLOCK.get())));
 
     public static final DeferredBlock<VillagerBlock> VILLAGER_SAIL =
             BLOCKS.register("villager_sail",
-            () -> new VillagerSail(BlockBehaviour.Properties.ofFullCopy(VILLAGER_BLOCK.get())));
+                () -> new VillagerSail(BlockBehaviour.Properties.ofFullCopy(NITWIT_BLOCK.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VillagerBlockEntity>> VILLAGER_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("villager_block", () -> BlockEntityType.Builder
                     .of(VillagerBlockEntity::new, VILLAGER_BLOCK.get(), VILLAGER_SAIL.get())
                     .build(null));
+
+    public static final DeferredItem<BlockItem> NITWIT_BLOCK_ITEM =
+            ITEMS.registerSimpleBlockItem("nitwit_block", NITWIT_BLOCK);
 
     public static final DeferredItem<BlockItem> VILLAGER_BLOCK_ITEM =
             ITEMS.registerSimpleBlockItem("villager_block", VILLAGER_BLOCK);
@@ -94,8 +98,9 @@ public class VillagerNautics {
                     .icon(VILLAGER_BLOCK_ITEM::toStack)
                     .displayItems(
                             (parameters, output) -> {
-                                output.accept( VILLAGER_BLOCK_ITEM.get() );
-                                output.accept( VILLAGER_SAIL_ITEM.get() );
+                                output.accept(NITWIT_BLOCK_ITEM.get());
+                                output.accept(VILLAGER_BLOCK_ITEM.get());
+                                output.accept(VILLAGER_SAIL_ITEM.get());
                             }
                     )
                     .build()

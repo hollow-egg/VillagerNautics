@@ -1,0 +1,6 @@
+{
+  "sources": [
+    { "type": "single", "resource": "minecraft:entity/villager/villager" },
+    { "type": "single", "resource": "minecraft:entity/villager/type/plains" }
+  ]
+}

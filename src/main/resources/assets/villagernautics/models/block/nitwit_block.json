@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "model": "villagernautics:models/block/nitwit_block.obj",
+  "flip_v": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "texture0": "minecraft:entity/villager/villager",
+    "texture1": "minecraft:entity/villager/type/plains"
+  }
+}
